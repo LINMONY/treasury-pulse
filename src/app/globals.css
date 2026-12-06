@@ -1,0 +1,112 @@
+/* hallmark: v2.0.0 · theme: editorial-data-journal (custom) · genre: editorial · mode: read */
+/* critique: Economist/OWID-inspired live data story for Solana & Bitcoin public treasuries — crisp ivory paper, vermilion masthead rule, Oxford slate charts, zero nested cards */
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #fcfaf7;
+  --bg-surface: #ffffff;
+  --bg-tint: #f3efe8;
+  --bg-hover: #efeae0;
+
+  --ink-primary: #141413;
+  --ink-secondary: #4c4a45;
+  --ink-muted: #6c6860;
+
+  --vermilion: #c23b22;
+  --vermilion-soft: #fdf0ed;
+  --vermilion-border: #efc6bd;
+
+  --slate: #1d3e63;
+  --slate-soft: #eef3f9;
+  --slate-border: #c5d5e6;
+
+  --sage: #186348;
+  --sage-soft: #eaf5f0;
+  --sage-border: #badbd0;
+
+  --ochre: #9c610d;
+  --ochre-soft: #fdf5e6;
+  --ochre-border: #ecd5a6;
+
+  --rule: #e3ddd3;
+  --rule-strong: #c8c0b3;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--slate-soft);
+  color: var(--slate);
+}
+
+.font-editorial {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-press {
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 2px;
+}
+
+/* Custom tactile range slider */
+input[type="range"].shock-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--rule);
+}
+
+input[type="range"].shock-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--slate);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.28);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
